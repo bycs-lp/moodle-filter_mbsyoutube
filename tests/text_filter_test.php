@@ -62,7 +62,7 @@ final class text_filter_test extends \advanced_testcase {
         . 'Watch video anyway ✓'
         . '"/>';
 
-        $expected2 = '{"modestbranding":1,"iv_load_policy":3,"enablejsapi":1,"origin":"' . $CFG->wwwroot .'"}';
+        $expected2 = s('{"modestbranding":1,"iv_load_policy":3,"enablejsapi":1,"origin":"' . $CFG->wwwroot . '"}');
         $expected3 = 'id="yt___phpunit___qcQ6x123KwU"';
         $expected4 = '<p>YouTube eingefügt<br>';
         $expected5 = '<p>Das ist das Ende!</p>';
@@ -259,8 +259,8 @@ final class text_filter_test extends \advanced_testcase {
         $this->assertStringContainsString($expected5, $filtered);
 
         // Youtube short url with start parameter.
-        $expected2 = '{"modestbranding":1,"iv_load_policy":3,'
-        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"15"}';
+        $expected2 = s('{"modestbranding":1,"iv_load_policy":3,'
+        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"15"}');
         $youtube = '<p>YouTube eingefügt<br>'
         . 'https://youtu.be/qcQ6x123KwU?t=15</p>'
         . '<p>Das ist das Ende!</p>';
@@ -303,8 +303,8 @@ final class text_filter_test extends \advanced_testcase {
         . ' picture-in-picture" allowfullscreen></iframe></p>'
         . '<p>Das ist das Ende!</p>';
 
-        $expected2 = '{"modestbranding":1,"iv_load_policy":3,'
-        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"15"}';
+        $expected2 = s('{"modestbranding":1,"iv_load_policy":3,'
+        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"15"}');
         $filtered = $filter->filter($youtube);
         $this->assertStringContainsString($expected, $filtered);
         $this->assertStringContainsString($expected2, $filtered);
@@ -331,8 +331,8 @@ final class text_filter_test extends \advanced_testcase {
         . ' https://youtu.be/qcQ6x123KwU</video>'
         . '</p>'
         . '<p>Das ist das Ende!</p>';
-        $expected2 = '{"modestbranding":1,"iv_load_policy":3,'
-        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"15"}';
+        $expected2 = s('{"modestbranding":1,"iv_load_policy":3,'
+        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"15"}');
         $filtered = $filter->filter($youtube);
         $this->assertStringContainsString($expected, $filtered);
         $this->assertStringContainsString($expected2, $filtered);
@@ -344,8 +344,8 @@ final class text_filter_test extends \advanced_testcase {
         $youtube = '<p>YouTube eingefügt<br>'
         . 'https://youtu.be/qcQ6x123KwU?end=15</p>'
         . '<p>Das ist das Ende!</p>';
-        $expected2 = '{"modestbranding":1,"iv_load_policy":3,'
-        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","end":"15"}';
+        $expected2 = s('{"modestbranding":1,"iv_load_policy":3,'
+        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","end":"15"}');
         $filtered = $filter->filter($youtube);
         $this->assertStringContainsString($expected, $filtered);
         $this->assertStringContainsString($expected2, $filtered);
@@ -418,8 +418,8 @@ final class text_filter_test extends \advanced_testcase {
         $youtube = '<p>YouTube eingefügt<br>'
         . 'https://youtu.be/qcQ6x123KwU?start=5&end=15</p>'
         . '<p>Das ist das Ende!</p>';
-        $expected2 = '{"modestbranding":1,"iv_load_policy":3,'
-        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"5","end":"15"}';
+        $expected2 = s('{"modestbranding":1,"iv_load_policy":3,'
+        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"5","end":"15"}');
         $filtered = $filter->filter($youtube);
         $this->assertStringContainsString($expected, $filtered);
         $this->assertStringContainsString($expected2, $filtered);
@@ -477,10 +477,10 @@ final class text_filter_test extends \advanced_testcase {
         . '<p>YouTube eingefügt 2<br>'
         . 'https://youtu.be/qcQ6x123KwU?start=5&end=15</p>'
         . '<p>Das ist das Ende 2!</p>';
-        $expected3 = '{"modestbranding":1,"iv_load_policy":3,'
-        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"3","end":"13"}';
-        $expected6 = '{"modestbranding":1,"iv_load_policy":3,'
-        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"5","end":"15"}';
+        $expected3 = s('{"modestbranding":1,"iv_load_policy":3,'
+        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"3","end":"13"}');
+        $expected6 = s('{"modestbranding":1,"iv_load_policy":3,'
+        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"5","end":"15"}');
         $expected7 = '<p>YouTube eingefügt 2<br>';
         $expected8 = '<p>Das ist das Ende 2!</p>';
 
@@ -498,7 +498,7 @@ final class text_filter_test extends \advanced_testcase {
         // These are raw URLs directly in text, not embedded in any HTML element.
         $expected = '<div class="mbsyoutube-twoclickwarning-boxtext">'
         . '<strong>Data protection notice</strong>';
-        $expected2 = '{"modestbranding":1,"iv_load_policy":3,"enablejsapi":1,"origin":"' . $CFG->wwwroot .'"}';
+        $expected2 = s('{"modestbranding":1,"iv_load_policy":3,"enablejsapi":1,"origin":"' . $CFG->wwwroot . '"}');
         $expected3 = 'id="yt___phpunit___PlainTextId"';
 
         // Plain watch URL without HTML wrapper.
@@ -539,8 +539,8 @@ final class text_filter_test extends \advanced_testcase {
 
         // Multiple plain URLs in one text without HTML.
         $expected4 = 'id="yt___phpunit___SecondVidId"';
-        $expected5 = '{"modestbranding":1,"iv_load_policy":3,'
-        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"30"}';
+        $expected5 = s('{"modestbranding":1,"iv_load_policy":3,'
+        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"30"}');
         $youtube = 'First video: https://www.youtube.com/watch?v=PlainTextId and second: https://youtu.be/SecondVidId?t=30 end.';
         $filtered = $filter->filter($youtube);
         $this->assertStringContainsString($expected, $filtered);
@@ -637,8 +637,8 @@ final class text_filter_test extends \advanced_testcase {
         $originalhtml = '<p><a class="external-media-provider" href="https://youtu.be/TestVidId5?t=30">'
             . 'https://youtu.be/TestVidId5?t=30</a></p>';
         $youtube = $mediapluginfilter->filter($originalhtml);
-        $expected2 = '{"modestbranding":1,"iv_load_policy":3,'
-        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"30"}';
+        $expected2 = s('{"modestbranding":1,"iv_load_policy":3,'
+        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"30"}');
         $filtered = $filter->filter($youtube);
 
         $this->assertStringContainsString('id="yt___phpunit___TestVidId5"', $filtered);
@@ -650,8 +650,8 @@ final class text_filter_test extends \advanced_testcase {
         $originalhtml = '<p><a class="external-media-provider" href="https://www.youtube.com/watch?v=TestVidId6&start=45">'
             . 'https://www.youtube.com/watch?v=TestVidId6&start=45</a></p>';
         $youtube = $mediapluginfilter->filter($originalhtml);
-        $expected2 = '{"modestbranding":1,"iv_load_policy":3,'
-        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"45"}';
+        $expected2 = s('{"modestbranding":1,"iv_load_policy":3,'
+        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"45"}');
         $filtered = $filter->filter($youtube);
 
         $this->assertStringContainsString('id="yt___phpunit___TestVidId6"', $filtered);
@@ -663,8 +663,8 @@ final class text_filter_test extends \advanced_testcase {
         $originalhtml = '<p><a class="external-media-provider" href="https://www.youtube.com/embed/TestVidId7?start=10&end=60">'
             . 'https://www.youtube.com/embed/TestVidId7?start=10&end=60</a></p>';
         $youtube = $mediapluginfilter->filter($originalhtml);
-        $expected2 = '{"modestbranding":1,"iv_load_policy":3,'
-        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"10","end":"60"}';
+        $expected2 = s('{"modestbranding":1,"iv_load_policy":3,'
+        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","start":"10","end":"60"}');
         $filtered = $filter->filter($youtube);
 
         $this->assertStringContainsString('id="yt___phpunit___TestVidId7"', $filtered);
@@ -676,8 +676,8 @@ final class text_filter_test extends \advanced_testcase {
         $originalhtml = '<p><a class="external-media-provider" href="https://www.youtube-nocookie.com/embed/TestVidId8?end=120">'
             . 'https://www.youtube-nocookie.com/embed/TestVidId8?end=120</a></p>';
         $youtube = $mediapluginfilter->filter($originalhtml);
-        $expected2 = '{"modestbranding":1,"iv_load_policy":3,'
-        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","end":"120"}';
+        $expected2 = s('{"modestbranding":1,"iv_load_policy":3,'
+        . '"enablejsapi":1,"origin":"' . $CFG->wwwroot . '","end":"120"}');
         $filtered = $filter->filter($youtube);
 
         $this->assertStringContainsString('id="yt___phpunit___TestVidId8"', $filtered);
